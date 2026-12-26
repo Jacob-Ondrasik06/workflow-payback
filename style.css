@@ -1,0 +1,487 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    16px/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #192944;
+  background: #f7f6f1;
+  --ink: #192944;
+  --muted: #536377;
+  --line: #d9dcd9;
+  --orange: #ffb580;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+.wrap {
+  width: min(1110px, 92%);
+  margin: auto;
+}
+.row,
+nav,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.row {
+  justify-content: space-between;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+header .row {
+  padding: 16px 0;
+}
+.brand {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  gap: 10px;
+}
+nav {
+  gap: 25px;
+  font-size: 14px;
+}
+a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+a:hover,
+summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.intro {
+  margin: 31px 0 24px;
+}
+h1 {
+  font-size: clamp(35px, 4vw, 49px);
+  line-height: 1.13;
+  letter-spacing: -0.05em;
+}
+p {
+  color: var(--muted);
+}
+.intro p {
+  margin-top: 8px;
+  font-size: 17px;
+}
+h2 {
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.032em;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(365px, 0.85fr) minmax(0, 1.45fr);
+  gap: 21px;
+  align-items: start;
+}
+.inputs,
+.breakdown,
+.graph,
+#error {
+  padding: 25px 27px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 17px;
+  min-width: 0;
+}
+.inputs h2 {
+  margin-bottom: 17px;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #c4ccd1;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  margin-top: 5px;
+}
+select,
+button,
+summary,
+input[type="range"] {
+  cursor: pointer;
+}
+select {
+  background: #f6f7fa;
+}
+label,
+.caption,
+summary {
+  font-size: 14px;
+  font-weight: 600;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  margin-top: 15px;
+}
+.fields label {
+  min-width: 0;
+}
+input[type="range"] {
+  accent-color: #294875;
+  padding: 0;
+  margin: 8px 0 0;
+}
+output {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+details {
+  margin: 14px 0 16px;
+}
+details p {
+  margin: 9px 0;
+  font-size: 14px;
+}
+summary {
+  color: #295384;
+}
+#source {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+#source:empty {
+  display: none;
+}
+.explain {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.costs {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin: 13px 0 8px;
+}
+#pairError,
+#error {
+  color: #a53b1e;
+  font-weight: 600;
+}
+.graph {
+  background: var(--ink);
+  color: white;
+  padding: 26px 32px;
+  border-color: var(--ink);
+}
+.graph h2 {
+  color: #e1e9f2;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+#scenario {
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font:
+    600 12px/1.3 ui-monospace,
+    Consolas,
+    monospace;
+  white-space: nowrap;
+}
+.total {
+  font-size: clamp(39px, 4.6vw, 62px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.048em;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.graph p {
+  color: #c7d3e3;
+  font-size: 15px;
+}
+#chart {
+  display: block;
+  width: 100%;
+  margin: 16px 0;
+}
+#chart text {
+  fill: #ccd8e6;
+  font:
+    15px ui-monospace,
+    Consolas,
+    monospace;
+}
+.metrics {
+  border-top: 1px solid #ffffff30;
+  padding-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  color: #c8d5e4;
+  font-size: 14px;
+}
+.metrics b {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(17px, 1.8vw, 23px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  color: white;
+  overflow-wrap: anywhere;
+}
+.breakdown {
+  margin-top: 17px;
+  padding: 21px 26px;
+}
+.breakdown h2 {
+  font-size: 19px;
+}
+.breakdown p {
+  font-size: 15px;
+  margin-top: 7px;
+}
+#threshold {
+  font-weight: 600;
+  color: var(--ink);
+}
+.buttons {
+  justify-content: start;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+button {
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 600;
+}
+button:hover {
+  background: #eff3f6;
+}
+#download {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+#download:hover {
+  background: #314965;
+}
+:focus-visible {
+  outline: 3px solid #c66828;
+  outline-offset: 3px;
+}
+.note {
+  font-size: 14px;
+  margin: 20px 0 10px;
+  max-width: 870px;
+}
+.assumptions {
+  margin-bottom: 27px;
+}
+footer.wrap {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 36px;
+  font-size: 15px;
+}
+@media (max-width: 940px) {
+  .grid {
+    grid-template-columns: minmax(310px, 0.87fr) minmax(0, 1.25fr);
+    gap: 15px;
+  }
+  .inputs,
+  .breakdown,
+  .graph {
+    padding: 20px;
+  }
+  footer.row {
+    align-items: start;
+    flex-direction: column;
+  }
+  .fields {
+    gap: 10px;
+  }
+  .metrics {
+    font-size: 13px;
+  }
+  .metrics b {
+    font-size: 17px;
+  }
+  .graph .row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+@media (max-width: 740px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 7px;
+  }
+  header .row,
+  nav {
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .intro {
+    margin: 20px 0 18px;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+  .graph,
+  .inputs,
+  .breakdown {
+    padding: 19px;
+  }
+  #chart text {
+    font-size: 19px;
+  }
+  .metrics {
+    gap: 8px;
+  }
+  .buttons button {
+    padding: 10px;
+    font-size: 13px;
+  }
+  .buttons {
+    gap: 7px;
+  }
+  .total {
+    font-size: clamp(30px, 10vw, 52px);
+  }
+}
+@media (max-width: 390px) {
+  .inputs,
+  .breakdown,
+  .graph {
+    padding: 15px;
+  }
+  label,
+  .caption {
+    font-size: 13px;
+  }
+  .metrics b {
+    font-size: 16px;
+  }
+  .metrics {
+    font-size: 12px;
+  }
+  .buttons button {
+    flex-grow: 1;
+  }
+}
+.printed {
+  display: none;
+}
+@media print {
+  .printed {
+    display: block;
+    font-size: 12px !important;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .inputs label.caption {
+    display: none;
+  }
+  :root,
+  header,
+  .inputs,
+  .breakdown,
+  .graph {
+    background: white;
+    color: black;
+  }
+  body,
+  .inputs input,
+  .inputs select {
+    font-size: 12px;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .grid {
+    grid-template-columns: 37% 61%;
+    gap: 2%;
+  }
+  nav,
+  footer.wrap,
+  .buttons,
+  details,
+  input[type="range"],
+  .caption,
+  .inputs select,
+  #chart {
+    display: none;
+  }
+  .graph,
+  .inputs,
+  .breakdown {
+    border: 1px solid #bbb;
+    padding: 16px;
+  }
+  .graph *,
+  .graph h2,
+  .graph p,
+  .metrics b,
+  p,
+  #scenario {
+    color: black !important;
+  }
+  .total {
+    font-size: 32px;
+  }
+  .metrics {
+    grid-template-columns: 1fr;
+    padding-top: 5px;
+    gap: 5px;
+  }
+  .metrics b {
+    display: inline;
+    margin-left: 8px;
+    font-size: 14px;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .fields input {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+  .intro h1 {
+    font-size: 29px;
+  }
+  .intro {
+    margin: 16px 0;
+  }
+  .inputs label {
+    display: block;
+  }
+  .explain {
+    font-size: 11px;
+  }
+}

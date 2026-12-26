@@ -1,0 +1,11 @@
+node_modules/
+.env*
+*.key
+*.pem
+*.log
+*.csv
+*.jsonl
+.DS_Store
+Thumbs.db
+coverage/
+!sample.csv

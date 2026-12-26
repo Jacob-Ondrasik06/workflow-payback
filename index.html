@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Workflow Payback · Jacob Ondrasik</title>
+    <meta
+      name="description"
+      content="Compare the time a manual task takes with a proposed workflow. Check costs, usable hours and first-year break-even volume in your browser."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#1a2942" />
+            <path d="M7 25h22" stroke="#7f98b2" stroke-width="2" />
+            <path
+              d="m8 21 6-7 5 4 9-10"
+              fill="none"
+              stroke="#ffb07e"
+              stroke-width="3"
+              stroke-linejoin="round"
+            /></svg
+          >Workflow Payback
+        </div>
+        <nav>
+          <a href="https://jacob-ondrasik06.github.io/">Jacob Ondrasik</a
+          ><a href="https://github.com/Jacob-Ondrasik06/workflow-payback"
+            >Source ↗</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1>Is it worth automating?</h1>
+        <p class="printed">
+          Prepared with Workflow Payback by Jacob Ondrasik ·
+          jacob-ondrasik06.github.io/workflow-payback/
+        </p>
+        <p>
+          Compare the value of time you can actually use with the cost to build
+          and run the workflow.
+        </p>
+      </div>
+      <noscript>Enable JavaScript to calculate a scenario.</noscript>
+      <div class="grid">
+        <section class="inputs">
+          <h2>Monthly workload</h2>
+          <label for="example" class="caption">Load an example</label>
+          <select id="example">
+            <option value="quotes">Quote follow-ups</option>
+            <option value="reports">Weekly reports</option>
+            <option value="custom" disabled>Custom assumptions</option>
+          </select>
+          <div class="fields">
+            <label
+              >Tasks per month<input
+                id="volume"
+                type="number"
+                min="0"
+                max="100000"
+                step="1"
+                required
+            /></label>
+            <label
+              >Hour value ($)<input
+                id="hourly"
+                type="number"
+                min="0"
+                max="10000"
+                step=".01"
+                required
+            /></label>
+            <label
+              >Minutes now<input
+                id="before"
+                type="number"
+                min="0"
+                max="1440"
+                step=".01"
+                required
+            /></label>
+            <label
+              >With review (min)<input
+                id="after"
+                type="number"
+                min="0"
+                max="1440"
+                step=".01"
+                required
+            /></label>
+          </div>
+          <details id="timings">
+            <summary>Use paired times from a trial</summary>
+            <p>
+              Time the same task both ways, including corrections. Paste two
+              columns of minutes, before and after. Use one pair per line with
+              tabs or commas and no header.
+            </p>
+            <label for="pairs">Before, after</label>
+            <textarea
+              rows="3"
+              id="pairs"
+              maxlength="15000"
+              placeholder="8,3&#10;10,6&#10;6,4"
+            ></textarea>
+            <button id="apply">Use average times</button>
+            <p id="pairError" role="alert"></p>
+          </details>
+          <p id="source" role="status"></p>
+          <label for="usable" class="row"
+            >Usable share of time freed <output id="share" for="usable"></output
+          ></label>
+          <input id="usable" type="range" min="0" max="100" step="5" />
+          <p class="explain">
+            Use 0% if the extra minutes can’t go toward other work.
+          </p>
+          <div class="fields costs">
+            <label
+              >Setup cost ($)<input
+                id="setup"
+                type="number"
+                min="0"
+                max="1000000"
+                step=".01"
+                required
+            /></label>
+            <label
+              >Monthly cost ($)<input
+                id="monthly"
+                type="number"
+                min="0"
+                max="1000000"
+                step=".01"
+                required
+            /></label>
+          </div>
+          <p class="explain">Include software, maintenance and support.</p>
+        </section>
+        <section class="results">
+          <p id="error" role="alert" hidden></p>
+          <div id="outcomes">
+            <div class="graph">
+              <div class="row">
+                <h2>First-year net value</h2>
+                <span id="scenario">Example</span>
+              </div>
+              <div class="total" id="total" aria-live="polite"></div>
+              <p id="verdict"></p>
+              <svg
+                id="chart"
+                viewBox="0 0 600 202"
+                role="img"
+                aria-label="Cumulative value after costs over twelve months"
+              ></svg>
+              <div class="metrics">
+                <div>Hours freed / mo<b id="hours"></b></div>
+                <div>Net value / mo<b id="net"></b></div>
+                <div>Setup recovery<b id="payback"></b></div>
+              </div>
+            </div>
+            <div class="breakdown">
+              <h2>Where the number comes from</h2>
+              <p id="math"></p>
+              <p id="threshold"></p>
+              <div class="row buttons">
+                <button id="download">Save estimate ↓</button
+                ><button id="print">Print or save PDF</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p class="note">
+        Values are illustrative, in USD. Released capacity may have value even
+        when payroll stays the same. Sample costs illustrate the model. Actual
+        costs and results will vary.
+      </p>
+      <details class="assumptions">
+        <summary>Calculation and limits</summary>
+        <p>
+          Multiply monthly task count by the difference in minutes, then divide
+          by 60. Multiply freed hours by the usable share and the hourly value.
+          A slower workflow absorbs extra time at the full rate. Round once to
+          the nearest cent per month.
+        </p>
+        <p>
+          Subtract running costs each month and setup once at the start.
+          Recovery is the first whole month that covers setup with a positive
+          monthly surplus. Break-even volume is the smallest count that covers
+          the modeled costs over one year, up to 100,000 tasks a month.
+        </p>
+        <p>
+          The model holds volume and costs constant. It leaves out changes in
+          sales, taxes, financing and ramp-up time. Paired times use arithmetic
+          means rounded to two decimal places. Confirm that your trial includes
+          exceptions and repeat work.
+        </p>
+      </details>
+    </main>
+    <footer class="wrap row">
+      <div>
+        <b>Want to test a real workflow?</b>
+        <p>Tell me which step takes the most time and how often it comes up.</p>
+      </div>
+      <nav>
+        <a href="https://jacob-ondrasik06.github.io/quote-queue/"
+          >Try Quote Queue ↗</a
+        ><a href="https://www.linkedin.com/in/jacob-ondrasik/"
+          >Talk to Jacob ↗</a
+        >
+      </nav>
+    </footer>
+  </body>
+</html>
